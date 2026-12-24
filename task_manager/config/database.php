@@ -12,10 +12,10 @@ class Database
     private ?PDO $pdo = null;
 
     public function __construct(
-        string $host = 'mysql-kamilhasanli.alwaysdata.net',
-        string $dbName = 'kamilhasanli_task_manager_db',
-        string $username = 'kamilhasanli_task_manager_db',
-        string $password = 'ufazfinalproject'
+        string $host = '.',
+        string $dbName = '.',
+        string $username = '.',
+        string $password = '.'
     ) {
         $this->host = $host;
         $this->dbName = $dbName;
