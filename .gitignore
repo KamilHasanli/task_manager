@@ -1,0 +1,13 @@
+.DS_Store
+Thumbs.db
+*.swp
+*.log
+*.tmp
+*.bak
+*.zip
+.env
+.env.*
+!.env.example
+task_manager/config/database.local.php
+/vendor/
+/node_modules/
