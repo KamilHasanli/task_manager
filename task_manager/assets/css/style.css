@@ -1,0 +1,476 @@
+:root {
+    --bg-deep: #060d18;
+    --bg-pine: #091e1a;
+    --glass: rgba(13, 25, 42, 0.72);
+    --glass-card: rgba(16, 30, 50, 0.78);
+    --glass-border: rgba(251, 191, 36, 0.25);
+    --text-main: #f8fafc;
+    --text-muted: #cbd5e1;
+    --gold: #fbbf24;
+    --gold-bright: #fde68a;
+    --gold-glow: rgba(251, 191, 36, 0.35);
+    --ruby: #e11d48;
+    --ruby-dark: #9f1239;
+    --emerald: #10b981;
+    --emerald-dark: #065f46;
+    --radius-sm: 10px;
+    --radius-md: 16px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--text-main);
+    min-height: 100vh;
+    line-height: 1.55;
+    position: relative;
+    overflow-x: hidden;
+    background:
+        radial-gradient(circle at 12% 15%, rgba(225, 29, 72, 0.22), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(16, 185, 129, 0.24), transparent 38%),
+        radial-gradient(circle at 50% 95%, rgba(251, 191, 36, 0.16), transparent 42%),
+        linear-gradient(160deg, #040912 0%, #091826 48%, #0a1f1a 100%);
+    background-attachment: fixed;
+}
+
+/* İkiqat qar yağışı animasiyası */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+body::before {
+    background-image:
+        radial-gradient(2.5px 2.5px at 8% 12%, rgba(255, 255, 255, 0.95), transparent),
+        radial-gradient(2px 2px at 22% 38%, rgba(255, 255, 255, 0.8), transparent),
+        radial-gradient(3px 3px at 36% 18%, rgba(253, 230, 138, 0.75), transparent),
+        radial-gradient(2px 2px at 54% 46%, rgba(255, 255, 255, 0.9), transparent),
+        radial-gradient(2.5px 2.5px at 72% 14%, rgba(255, 255, 255, 0.85), transparent),
+        radial-gradient(3px 3px at 88% 34%, rgba(253, 230, 138, 0.7), transparent),
+        radial-gradient(2px 2px at 14% 72%, rgba(255, 255, 255, 0.85), transparent),
+        radial-gradient(2.5px 2.5px at 42% 84%, rgba(255, 255, 255, 0.75), transparent),
+        radial-gradient(2px 2px at 79% 76%, rgba(255, 255, 255, 0.9), transparent);
+    background-size: 360px 360px;
+    animation: snowSlow 18s linear infinite;
+}
+
+body::after {
+    background-image:
+        radial-gradient(1.5px 1.5px at 15% 25%, rgba(255, 255, 255, 0.75), transparent),
+        radial-gradient(1.5px 1.5px at 48% 8%, rgba(255, 255, 255, 0.7), transparent),
+        radial-gradient(2px 2px at 64% 62%, rgba(255, 255, 255, 0.65), transparent),
+        radial-gradient(1.5px 1.5px at 91% 52%, rgba(255, 255, 255, 0.8), transparent),
+        radial-gradient(2px 2px at 29% 90%, rgba(253, 230, 138, 0.65), transparent);
+    background-size: 240px 240px;
+    animation: snowFast 11s linear infinite;
+}
+
+@keyframes snowSlow {
+    from { transform: translateY(-40px) translateX(0); }
+    to { transform: translateY(360px) translateX(24px); }
+}
+
+@keyframes snowFast {
+    from { transform: translateY(-24px) translateX(0); }
+    to { transform: translateY(240px) translateX(-18px); }
+}
+
+/* Topbar + Yeni İl girlyanda işıq xətti */
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    background: linear-gradient(120deg, rgba(6, 44, 34, 0.92), rgba(15, 23, 42, 0.94), rgba(102, 16, 36, 0.92));
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    color: #ffffff;
+    padding: 1.05rem 1.6rem;
+    border-bottom: 2px solid var(--gold);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48), 0 0 24px rgba(251, 191, 36, 0.22);
+}
+
+.topbar::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -7px;
+    height: 10px;
+    pointer-events: none;
+    background-image:
+        radial-gradient(circle, #fde047 3px, transparent 4px),
+        radial-gradient(circle, #fb7185 3px, transparent 4px),
+        radial-gradient(circle, #34d399 3px, transparent 4px),
+        radial-gradient(circle, #60a5fa 3px, transparent 4px);
+    background-size: 96px 10px;
+    background-position: 0 0, 24px 0, 48px 0, 72px 0;
+    animation: fairyLights 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes fairyLights {
+    0% { filter: brightness(0.85) drop-shadow(0 0 3px rgba(251, 191, 36, 0.5)); }
+    100% { filter: brightness(1.35) drop-shadow(0 0 8px rgba(253, 224, 71, 0.95)); }
+}
+
+.topbar h1,
+.topbar > div:first-child {
+    font-size: 1.55rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    background: linear-gradient(90deg, #fff7ed 0%, #fde68a 45%, #fbbf24 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 20px rgba(251, 191, 36, 0.25);
+}
+
+.topbar h1::after,
+.topbar > div:first-child::after {
+    content: " 🎄✨";
+    -webkit-text-fill-color: initial;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+}
+
+.nav-links a {
+    color: #fef3c7;
+    text-decoration: none;
+    padding: 0.48rem 0.95rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(251, 191, 36, 0.42);
+    font-size: 0.9rem;
+    font-weight: 600;
+    backdrop-filter: blur(8px);
+    transition: all 0.22s ease;
+}
+
+.nav-links a:hover {
+    background: linear-gradient(135deg, var(--gold) 0%, #f59e0b 100%);
+    color: #111827;
+    box-shadow: 0 0 18px var(--gold-glow);
+    transform: translateY(-2px);
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    max-width: 1240px;
+    margin: 2rem auto 3rem;
+    padding: 0 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.45rem;
+}
+
+/* Statistika kartları */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.1rem;
+}
+
+.stat-card {
+    background: var(--glass-card);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    padding: 1.25rem 1.35rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.stat-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--emerald), var(--gold));
+}
+
+.stat-card:nth-child(2)::before {
+    background: linear-gradient(90deg, var(--gold), #f97316);
+}
+
+.stat-card:nth-child(3)::before {
+    background: linear-gradient(90deg, #34d399, #059669);
+}
+
+.stat-card:nth-child(4)::before {
+    background: linear-gradient(90deg, var(--ruby), #fb7185);
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(251, 191, 36, 0.65);
+    box-shadow: 0 16px 34px rgba(0, 0, 0, 0.45), 0 0 22px rgba(251, 191, 36, 0.2);
+}
+
+.stat-card strong {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--gold-bright);
+    text-shadow: 0 0 14px rgba(251, 191, 36, 0.3);
+}
+
+/* Panellər */
+.filter-panel,
+.task-form,
+.chart-card,
+.table-wrapper {
+    background: var(--glass);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    padding: 1.4rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.filter-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.filter-form input,
+.filter-form select,
+.form-group input,
+.form-group select,
+.form-group textarea {
+    padding: 0.6rem 0.85rem;
+    border: 1px solid rgba(251, 191, 36, 0.28);
+    border-radius: var(--radius-sm);
+    background-color: rgba(8, 17, 30, 0.82);
+    color: #f8fafc;
+    font-size: 0.94rem;
+    font-family: inherit;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.filter-form input::placeholder,
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #94a3b8;
+}
+
+.filter-form input:focus,
+.filter-form select:focus,
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.24);
+}
+
+/* Parlaq Yeni İl düymələri */
+button,
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.56rem 1.15rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: linear-gradient(135deg, var(--emerald-dark) 0%, var(--emerald) 100%);
+    color: #ffffff;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.28);
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    background: linear-gradient(135deg, #047857 0%, #34d399 100%);
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.45);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #b45309 0%, var(--gold) 100%);
+    color: #111827;
+    box-shadow: 0 4px 14px rgba(251, 191, 36, 0.28);
+}
+
+.btn-secondary:hover {
+    background: linear-gradient(135deg, #d97706 0%, var(--gold-bright) 100%);
+    box-shadow: 0 6px 20px rgba(251, 191, 36, 0.45);
+}
+
+.btn-danger-sm {
+    background: linear-gradient(135deg, var(--ruby-dark) 0%, var(--ruby) 100%);
+    padding: 0.36rem 0.78rem;
+    font-size: 0.83rem;
+    box-shadow: 0 4px 12px rgba(225, 29, 72, 0.3);
+}
+
+.btn-danger-sm:hover {
+    background: linear-gradient(135deg, #be123c 0%, #fb7185 100%);
+    box-shadow: 0 6px 18px rgba(225, 29, 72, 0.48);
+}
+
+/* Cədvəl */
+.table-wrapper {
+    overflow-x: auto;
+    padding: 0.55rem 1.25rem 1.2rem;
+}
+
+.task-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.35rem;
+}
+
+.task-table th {
+    padding: 0.9rem 0.78rem;
+    border-bottom: 2px solid rgba(251, 191, 36, 0.45);
+    text-align: left;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--gold-bright);
+    background: rgba(6, 44, 34, 0.65);
+}
+
+.task-table td {
+    padding: 0.85rem 0.78rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    text-align: left;
+    vertical-align: top;
+    color: var(--text-main);
+}
+
+.task-table tbody tr {
+    transition: background-color 0.16s ease;
+}
+
+.task-table tbody tr:hover {
+    background-color: rgba(251, 191, 36, 0.08);
+}
+
+.task-desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 0.25rem;
+}
+
+.row-overdue {
+    background-color: rgba(225, 29, 72, 0.14);
+}
+
+.row-overdue:hover {
+    background-color: rgba(225, 29, 72, 0.24) !important;
+}
+
+.badge-danger {
+    display: inline-block;
+    margin-left: 0.4rem;
+    padding: 0.16rem 0.6rem;
+    font-size: 0.74rem;
+    font-weight: 700;
+    background: rgba(225, 29, 72, 0.25);
+    color: #fecdd3;
+    border: 1px solid #fb7185;
+    border-radius: 999px;
+    box-shadow: 0 0 10px rgba(225, 29, 72, 0.28);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+}
+
+.checkbox-item,
+.checkbox-inline {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.9rem;
+    color: var(--text-main);
+    cursor: pointer;
+}
+
+.form-actions,
+.actions-cell {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.inline-form {
+    display: inline;
+}
+
+.charts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 1.15rem;
+}
+
+.alert {
+    padding: 0.9rem 1.15rem;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    backdrop-filter: blur(10px);
+}
+
+.alert-success {
+    background: rgba(16, 185, 129, 0.2);
+    color: #a7f3d0;
+    border: 1px solid rgba(52, 211, 153, 0.55);
+}
+
+.alert-error {
+    background: rgba(225, 29, 72, 0.22);
+    color: #fecdd3;
+    border: 1px solid rgba(251, 113, 133, 0.6);
+}
+
+/* Table içi linklər */
+a {
+    color: var(--gold-bright);
+}
+
+a:hover {
+    color: #ffffff;
+}
